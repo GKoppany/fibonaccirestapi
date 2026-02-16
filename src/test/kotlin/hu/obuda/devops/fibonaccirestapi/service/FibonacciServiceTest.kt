@@ -19,4 +19,34 @@ class FibonacciServiceTest {
     }
 
     // TODO - Test with greater numbers and test edge cases
+    @Test
+    fun shouldReturn0WhenCall5() {
+        // given
+
+        // when
+        val result: Int = underTest.fibonacci(5)
+        // then
+        Assertions.assertEquals(5, result)
+    }
+
+    @Test
+    fun shouldReturn0WhenCall3() {
+        // given
+
+        // when
+        val result: Int = underTest.fibonacci(3)
+        // then
+        Assertions.assertEquals(2, result)
+    }
+
+    @Test
+    fun shouldReturn0WhenCall4() {
+        // given
+
+        // when
+        val result: Int = underTest.fibonacci(4)
+        // then
+        Assertions.assertEquals(3, result)
+    }
+
 }

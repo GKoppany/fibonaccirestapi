@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.Test
 import org.springframework.boot.test.context.SpringBootTest
 import org.springframework.http.HttpStatus
+import org.springframework.web.client.HttpClientErrorException
 import org.springframework.web.client.RestClientException
 import org.springframework.web.client.RestTemplate
 
@@ -28,22 +29,39 @@ class IntegrationTest {
     }
 
     @Test
+    fun callFibonacciEndpointWithInput5() {
+        // given
+
+        // when
+        val entity = restTemplate.getForEntity(
+                "http://localhost:8080/fibonacci?n=5",
+                String::class.java
+        )
+
+        // then
+        Assertions.assertEquals(HttpStatus.OK, entity.statusCode)
+        Assertions.assertEquals("5", entity.body)
+    }
+
+    @Test
     @Throws(Exception::class)
     fun callFibonacciEndpointWithInvalid() {
         // given
 
         // when
         val thrown = Assertions.assertThrows(
-            RestClientException::class.java
+                RestClientException::class.java
         ) {
             restTemplate.getForEntity(
-                "http://localhost:8080/fibonacci?n=47",
-                String::class.java
+                    "http://localhost:8080/fibonacci?n=47",
+                    String::class.java
             )
         }
 
         // then
         Assertions.assertNotNull(thrown)
+        val httpError = thrown as HttpClientErrorException
+        Assertions.assertEquals(HttpStatus.BAD_REQUEST, httpError.statusCode)
     }
 
 }
